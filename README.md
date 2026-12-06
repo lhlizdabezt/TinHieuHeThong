@@ -1,6 +1,6 @@
 # Signals and Systems Coursework
 
-Seven solution reports and one midterm solution from Signals and Systems at the University of Science, VNU-HCM. The work covers waveform analysis, continuous-time system properties, Laplace transforms, and circuit modeling.
+Eight solution reports and one midterm solution from Signals and Systems at the University of Science, VNU-HCM. The work covers waveform analysis, continuous-time system properties, Laplace transforms, and circuit modeling.
 
 ## Reports
 
@@ -13,6 +13,7 @@ Seven solution reports and one midterm solution from Signals and Systems at the 
 | 5 | Equivalent resistance, node potentials, branch currents, KCL, and op-amp gain | [Session 5](reports/session-05/Signals-and-Systems-Session-05.pdf) |
 | 6 | Nodal and mesh analysis | [Session 6](reports/session-06/Signals-and-Systems-Session-06.pdf) |
 | 7 | Thévenin and Norton equivalents, current division, and Laplace-domain mesh equations | [Session 7](reports/session-07/Signals-and-Systems-Session-07.pdf) |
+| 8 | Capacitor switching, RC transfer functions, and response to a piecewise input | [Session 8](reports/session-08/Signals-and-Systems-Session-08.pdf) |
 | Midterm | Output-signal derivation and resistor-current calculations | [Midterm](reports/midterm/Signals-and-Systems-Midterm.pdf) |
 
 ![Source network with three voltage sources and a load resistor](assets/session-07-source-network.png)
@@ -23,20 +24,24 @@ Session 7 converts three parallel voltage-source branches to Norton form before 
 
 The switching example fixes current directions and voltage polarities before transforming the inductor and capacitor initial conditions.
 
+![RC ladder with series resistors R1 and R3 and a capacitor at the output](assets/session-08-rc-ladder.png)
+
+Session 8 applies capacitor-voltage continuity and Kirchhoff's current law to calculate branch currents immediately after switching. The second example derives the RC transfer function and uses delayed unit steps to find the output for a piecewise input.
+
 ## Rebuild
 
 1. Install [Typst](https://typst.app/) along with Times New Roman and Cambria Math.
 2. From the repository root, build the desired report. For example:
 
 ```sh
-typst compile reports/session-07/main.typ Signals-and-Systems-Session-07.pdf
+typst compile --pdf-standard a-2u reports/session-08/main.typ Signals-and-Systems-Session-08.pdf
 ```
 
 3. Locate the equivalent circuit in the report, then check reference directions, units, and initial conditions against the equations.
 
 ## FAQ
 
-**Are the equations selectable?** Yes. The PDFs contain Typst math and vector drawings. The PNGs on this page are previews of two diagrams.
+**Are the equations selectable?** Yes. The PDFs contain Typst math and vector drawings. The PNGs on this page are previews of selected diagrams.
 
 **Why are the reports in Vietnamese?** The source and PDFs preserve the course submission language. The repository guide and figure descriptions use American English.
 

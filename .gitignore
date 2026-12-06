@@ -1,0 +1,7 @@
+# Local build and review artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.log
+/build/

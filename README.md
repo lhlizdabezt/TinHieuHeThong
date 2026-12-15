@@ -1,6 +1,6 @@
 # Signals and Systems Coursework
 
-Eight solution reports and one midterm solution from Signals and Systems at the University of Science, VNU-HCM. The work covers waveform analysis, continuous-time system properties, Laplace transforms, and circuit modeling.
+Nine solution reports and one midterm solution from Signals and Systems at the University of Science, VNU-HCM. The work covers waveform analysis, continuous-time system properties, Laplace transforms, circuit modeling, and frequency response.
 
 ## Reports
 
@@ -14,6 +14,7 @@ Eight solution reports and one midterm solution from Signals and Systems at the 
 | 6 | Nodal and mesh analysis | [Session 6](reports/session-06/Signals-and-Systems-Session-06.pdf) |
 | 7 | Thévenin and Norton equivalents, current division, and Laplace-domain mesh equations | [Session 7](reports/session-07/Signals-and-Systems-Session-07.pdf) |
 | 8 | Capacitor switching, RC transfer functions, and response to a piecewise input | [Session 8](reports/session-08/Signals-and-Systems-Session-08.pdf) |
+| 9 | Loaded RC network, third-order high-pass filter, and two-pole frequency response | [Session 9](reports/session-09/Signals-and-Systems-Session-09.pdf) |
 | Midterm | Output-signal derivation and resistor-current calculations | [Midterm](reports/midterm/Signals-and-Systems-Midterm.pdf) |
 
 ![Source network with three voltage sources and a load resistor](assets/session-07-source-network.png)
@@ -28,13 +29,21 @@ The switching example fixes current directions and voltage polarities before tra
 
 Session 8 applies capacitor-voltage continuity and Kirchhoff's current law to calculate branch currents immediately after switching. The second example derives the RC transfer function and uses delayed unit steps to find the output for a piecewise input.
 
+## Checking the transfer functions
+
+![Magnitudes of the RC ladder, high-pass filter, and two-pole example](reports/session-09/frequency-response.png)
+
+Session 9 derives the loaded circuit response from its Thévenin equivalent. The first plot uses 1-ohm resistors and 1-farad capacitors for a normalized example. The gain peaks at one-third at 1 rad/s. A separate nodal solution checks the expression at 401 frequencies for each of two component sets.
+
+Run `python reports/session-09/check_response.py` with NumPy and Matplotlib installed. The script also checks the high-pass polynomial, pole stability, and the closed-form magnitude of the third transfer function. It regenerates the figure above.
+
 ## Rebuild
 
 1. Install [Typst](https://typst.app/) along with Times New Roman and Cambria Math.
 2. From the repository root, build the desired report. For example:
 
 ```sh
-typst compile --pdf-standard a-2u reports/session-08/main.typ Signals-and-Systems-Session-08.pdf
+typst compile --pdf-standard a-2u reports/session-09/main.typ Signals-and-Systems-Session-09.pdf
 ```
 
 3. Locate the equivalent circuit in the report, then check reference directions, units, and initial conditions against the equations.
@@ -43,7 +52,7 @@ typst compile --pdf-standard a-2u reports/session-08/main.typ Signals-and-System
 
 **Are the equations selectable?** Yes. The PDFs contain Typst math and vector drawings. The PNGs on this page are previews of selected diagrams.
 
-**Why are the reports in Vietnamese?** The source and PDFs preserve the course submission language. The repository guide and figure descriptions use American English.
+**Which reports are available in English?** Session 9 includes an English solution and a reproducible plot. Earlier reports retain the language of the original coursework.
 
 **Are these official answer keys?** The repository contains the student's worked solutions. Lecturer materials and other students' submissions remain with their respective sources.
 

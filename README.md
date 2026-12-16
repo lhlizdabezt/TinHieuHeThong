@@ -1,6 +1,6 @@
 # Signals and Systems Coursework
 
-Nine solution reports and one midterm solution from Signals and Systems at the University of Science, VNU-HCM. The work covers waveform analysis, continuous-time system properties, Laplace transforms, circuit modeling, and frequency response.
+These English editions cover nine sessions and one midterm at the University of Science, Vietnam National University Ho Chi Minh City. The work covers waveform analysis, continuous-time system properties, Laplace transforms, circuit modeling, and frequency response.
 
 ## Reports
 
@@ -29,6 +29,10 @@ The switching example fixes current directions and voltage polarities before tra
 
 Session 8 applies capacitor-voltage continuity and Kirchhoff's current law to calculate branch currents immediately after switching. The second example derives the RC transfer function and uses delayed unit steps to find the output for a piecewise input.
 
+### Checking the switch and load calculations
+
+Run `python reports/check_circuits.py` from the project directory with Python 3.10 or later. It checks the divider in Session 7 on 256 resistor combinations and compares the Norton load current with a nodal solution. In Session 8, the capacitor starts at 2 V. Closing the switch gives 10/3 A through the input resistor, splitting into 8/3 A and 2/3 A. The script also checks the response to three input changes at 501 time points for each of three time constants.
+
 ## Checking the transfer functions
 
 ![Magnitudes of the RC ladder, high-pass filter, and two-pole example](reports/session-09/frequency-response.png)
@@ -39,7 +43,7 @@ Run `python reports/session-09/check_response.py` with NumPy and Matplotlib inst
 
 ## Rebuild
 
-1. Install [Typst](https://typst.app/) along with Times New Roman and Cambria Math.
+1. Install [Typst](https://typst.app/) with Times New Roman, Cambria Math, and Linux Biolinum.
 2. From the repository root, build the desired report. For example:
 
 ```sh
@@ -52,8 +56,8 @@ typst compile --pdf-standard a-2u reports/session-09/main.typ Signals-and-System
 
 **Are the equations selectable?** Yes. The PDFs contain Typst math and vector drawings. The PNGs on this page are previews of selected diagrams.
 
-**Which reports are available in English?** Session 9 includes an English solution and a reproducible plot. Earlier reports retain the language of the original coursework.
+**Which reports are available in English?** All ten reports are in English. Sessions 1 through 8 and the midterm retain the original calculations and diagrams. The English editions omit student numbers and shorten the front matter.
 
 **Are these official answer keys?** The repository contains the student's worked solutions. Lecturer materials and other students' submissions remain with their respective sources.
 
-See the [release](https://github.com/lhlizdabezt/TinHieuHeThong/releases/latest) for the source snapshot and the latest session PDF.
+Download the [release](https://github.com/lhlizdabezt/TinHieuHeThong/releases/latest) for all ten PDFs, their editable sources, and the checksums.

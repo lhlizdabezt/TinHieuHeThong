@@ -36,8 +36,8 @@
 
 #let assignment-style(body) = {
   set document(
-    title: "Bài tập củng cố buổi 7 – Tín hiệu và hệ thống",
-    author: "Lương Hải Long",
+    title: "Signals and Systems | Session 7",
+    author: "Luong Hai Long",
   )
   set page(
     paper: "a4",
@@ -46,21 +46,21 @@
   )
   set text(
     font: "Times New Roman",
-    size: 13pt,
-    lang: "vi",
+    size: 12pt,
+    lang: "en", region: "US",
     top-edge: 0.8em,
     bottom-edge: -0.2em,
   )
   set par(
-    justify: true,
+    justify: false,
     leading: 0.50em,
     spacing: 0.55em,
-    first-line-indent: (amount: 1.25cm, all: true),
+    first-line-indent: 0pt,
   )
   set heading(numbering: none)
   show heading: h => block(above: 0.68em, below: 0.42em, sticky: true)[
     #set par(first-line-indent: 0pt, justify: false)
-    #text(size: 13pt, weight: "bold", h.body)
+    #text(size: 12pt, weight: "bold", h.body)
   ]
   show link: set text(fill: blue)
   show link: underline
@@ -73,10 +73,10 @@
     equation
   }
 
-  set figure(gap: 0.32em, supplement: [Hình])
-  set figure.caption(separator: [: ])
+  set figure(gap: 0.32em, supplement: [Fig.])
+  set figure.caption(separator: [. ])
   show figure.caption: cap => [
-    #set par(first-line-indent: 0pt, justify: true)
+    #set par(first-line-indent: 0pt, justify: false)
     #context text(size: 10.8pt)[
       #strong[#cap.supplement #cap.counter.display(cap.numbering)]#cap.separator#cap.body
     ]
@@ -84,4 +84,3 @@
   ]
   body
 }
-

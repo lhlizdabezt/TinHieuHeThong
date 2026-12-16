@@ -2,78 +2,41 @@
 #import "facts.typ": facts
 #show: style
 
-#rect(width: 100%, height: 100%, stroke: 2.4pt + ink, inset: 7pt)[
-  #rect(width: 100%, height: 100%, stroke: 0.75pt + ink, inset: 15pt)[
-    #set par(justify: false, leading: 0.65em, spacing: 0.7em)
-    #align(center)[
-      *ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH*
-      #v(0.20cm)
-      *#meta.university*
-      #v(0.20cm)
-      *#meta.faculty*
-      #v(0.55cm)
-      #line(length: 6cm, stroke: rule)
-      #v(1.5cm)
-      *BÀI TẬP CỦNG CỐ BUỔI 1*
-      #v(0.65cm)
-      *HỌC PHẦN: TÍN HIỆU VÀ HỆ THỐNG*
-      #v(0.35cm)
-      *Lớp: #meta.class*
-      #v(0.65cm)
-      #line(length: 6cm, stroke: rule)
-      #v(1.0cm)
-      Giảng viên phụ trách
-      #v(0.15cm)
-      *#meta.lecturer*
-      #v(0.85cm)
-      Sinh viên thực hiện
-      #v(0.15cm)
-      *#meta.student*
-      #v(0.15cm)
-      Mã số sinh viên: *#meta.id*
-      #v(0.85cm)
-      *Nội dung*
-      #v(0.18cm)
-      Câu 1: Giá trị trung bình và giá trị hiệu dụng
-      #v(0.12cm)
-      Câu 2: Biểu diễn tín hiệu bằng hàm bậc đơn vị
-      #v(1fr)
-      Thành phố Hồ Chí Minh, tháng 10 năm 2026
-    ]
-  ]
-]
-#pagebreak()
 #set page(
-  header: align(right)[Tín hiệu và hệ thống · 25DTV_DKD2],
-  footer: context [#meta.student · #meta.id #h(1fr) #counter(page).display()],
+  header: align(right)[Signals and Systems · 25DTV_DKD2],
+  footer: context [#meta.student #h(1fr) #counter(page).display()],
 )
 
-= Câu 1. Giá trị trung bình và giá trị hiệu dụng
+#align(center)[*Signals and Systems, Session 1*]
+#align(center)[Luong Hai Long  /  Section 25DTV_DKD2  /  Instructor: Tran Xuan Tan, M.S.]
 
-*Đề bài.* Cho tín hiệu $ss(tt)$ có dạng như hình, tính giá trị trung bình và giá trị hiệu dụng.
+
+= 1. Mean and root-mean-square values
+
+Find the mean and root-mean-square (RMS) amplitude of the periodic signal below.
 
 #align(center)[#graph-one()]
-#align(center)[*Hình 1.* Tín hiệu tuần hoàn của câu 1, vẽ lại theo đề bài.]
+#align(center)[*Fig. 1.* A two-level waveform with equal half-periods.]
 
-#step[Bước 1. Xác định tín hiệu trong một chu kỳ]
-Chọn một chu kỳ $0 <= tt < TT$ với $TT > 0$. Đọc từ đồ thị:
+#step[1. Identify one period]
+Choose $0 <= tt < TT$ with $TT > 0$. The waveform gives
 #eq(
   $
     ss(tt) = cases(2 & quad 0 <= tt < TT/2, -1 & quad TT/2 <= tt < TT), quad ss(tt + TT) = ss(tt).
   $,
 )
-Dùng ký hiệu $aa_tb$ và $aa_hd = aa_rms$ theo bài giảng.
+Let $aa_tb$ be the mean and $aa_hd$ the RMS value.
 
-#step[Bước 2. Tính giá trị trung bình]
-Giá trị trung bình là tích phân có dấu trong một chu kỳ, chia cho chu kỳ. Tách tích phân tại $tt = TT/2$ rồi thay hai mức tín hiệu:
+#step[2. Compute the mean]
+Integrate over one period, split at $tt=TT/2$, and divide by the period.
 $
   aa_tb & = 1/TT integral_0^TT ss(tt) dd tt \
         & = 1/TT (integral_0^(TT/2) 2 dd tt + integral_(TT/2)^TT (-1) dd tt) \
         & = 1/TT (2 dot TT/2 - TT/2) = 1/2 = 0.5.
 $
 
-#step[Bước 3. Tính giá trị hiệu dụng]
-Tính giá trị trung bình bình phương, sau đó lấy căn bậc hai không âm:
+#step[3. Compute the RMS value]
+Take the nonnegative square root of the mean square.
 $
   aa_hd^2 &= 1/TT integral_0^TT ss^2 (tt) dd tt \
   &= 1/TT (integral_0^(TT/2) 2^2 dd tt + integral_(TT/2)^TT (-1)^2 dd tt) \
@@ -82,18 +45,18 @@ $
 #answer[
   #eq($ aa_tb = 1/2 = 0.5, quad aa_hd = sqrt(5/2) approx 1.5811. $)
 ]
-*Kiểm tra.* $aa_tb = (2 - 1)/2$ và $aa_hd^2 = (4 + 1)/2$ vì hai mức kéo dài như nhau. Điểm nhảy không ảnh hưởng tích phân. Kết quả giữ cùng đơn vị biên độ của $ss(tt)$.
+*Check.* The levels last equally long, so $aa_tb = (2 - 1)/2$ and $aa_hd^2 = (4 + 1)/2$. Values at isolated jumps leave both integrals unchanged.
 
 #pagebreak()
-= Câu 2. Viết biểu thức của tín hiệu
+= 2. Representing a signal with unit steps
 
-*Đề bài.* Viết biểu thức của $ss(tt)$ có dạng như hình.
+Express the waveform in Fig. 2 as a sum of shifted unit steps.
 
 #align(center)[#graph-two(facts.q2.levels, facts.q2.knots)]
-#align(center)[*Hình 2.* Tín hiệu câu 2, vẽ lại theo các mốc của đề bài.]
+#align(center)[*Fig. 2.* A piecewise constant signal with eight jumps.]
 
-#step[Bước 1. Đọc các mức tín hiệu theo từng khoảng]
-Tín hiệu bằng $0$ trước $tt = -4$ và từ $tt = 3$ trở đi. Các đoạn còn lại được viết thành:
+#step[1. Read the amplitude on each interval]
+The signal is zero before $tt = -4$ and from $tt = 3$ onward.
 $
   ss(tt) = cases(
     0 & quad tt < -4,
@@ -108,17 +71,17 @@ $
   )
 $
 
-#step[Bước 2. Sử dụng hàm bậc đơn vị theo bài giảng]
-Theo định nghĩa của thầy:
+#step[2. Define a unit pulse]
+Use the course convention for the unit step.
 $ uu(tt) = cases(0 & quad tt < 0, 1 & quad tt >= 0). $
-Suy ra $uu(tt - ab)$ bắt đầu nhận giá trị $1$ tại $tt = ab$. Với $ab < bb$, hiệu hai hàm bậc tạo một đoạn chỉ tồn tại trên $[ab, bb)$:
+A delayed step $uu(tt-ab)$ first reaches one at $tt=ab$. For $ab < bb$, subtract two steps to obtain a pulse of unit height.
 $
   uu(tt - ab) - uu(tt - bb) = cases(1 & quad ab <= tt < bb, 0 & quad outside).
 $
-*Quy ước tại điểm nhảy.* Hình đề không đánh dấu điểm kín hoặc điểm hở. Bài giải dùng $uu(0) = 1$ như bài giảng, nên tại mỗi mốc lấy giá trị của đoạn bên phải.
+*At a jump.* Choosing $uu(0)=1$ assigns the value on the right to the transition point.
 
-#step[Bước 3. Ghép các đoạn có biên độ khác không]
-Nhân mỗi đoạn với đúng biên độ rồi cộng lại. Hai khoảng $0 <= tt < 1$ và $tt >= 3$ có biên độ bằng $0$, nên không cần thêm số hạng.
+#step[3. Weight the pulses]
+Multiply each pulse by its amplitude and add the six nonzero intervals.
 $
   ss(tt) & = [uu(tt + 4) - uu(tt + 3)] \
          & quad + 2 [uu(tt + 3) - uu(tt + 2)] \
@@ -129,13 +92,13 @@ $
 $
 
 #pagebreak()
-= Câu 2. Thu gọn và kiểm tra biểu thức
+= 2. Combining and checking the terms
 
-#step[Bước 4. Thu gọn theo độ thay đổi tại mỗi mốc]
-Gom các số hạng có cùng đối số của $uu$. Hệ số tại mỗi mốc bằng mức sau khi nhảy trừ mức trước khi nhảy. Ví dụ, tại $tt = -2$, hệ số là $-2 - 2 = -4$, còn tại $tt = 0$, hệ số là $0 - (-1) = 1$.
+#step[4. Use the change at each jump]
+Combine steps with equal delays. Each coefficient is the new level minus the previous level. At $tt=-2$, the change is $-2-2=-4$. At $tt=0$, it is $0-(-1)=1$.
 #table(
   columns: (1fr, 1fr, 1fr, 1.15fr),
-  table.header([*Mốc thời gian*], [*Mức trước*], [*Mức sau*], [*Độ thay đổi*]),
+  table.header([*Time*], [*Before*], [*After*], [*Change*]),
   ..facts
     .q2
     .knots
@@ -149,7 +112,7 @@ Gom các số hạng có cùng đối số của $uu$. Hệ số tại mỗi m�
     .flatten(),
 )
 
-Vì mức ban đầu bằng $0$, biểu thức thu gọn là:
+The initial value is zero, so the reduced expression is
 #answer[
   $
     ss(tt) & = uu(tt + 4) + uu(tt + 3) - 4 uu(tt + 2) \
@@ -158,13 +121,13 @@ Vì mức ban đầu bằng $0$, biểu thức thu gọn là:
   $
 ]
 
-#step[Bước 5. Thế lại từng khoảng để kiểm tra]
-Trước mốc $-4$, mọi hàm bậc đều bằng $0$. Khi đi qua từng mốc, cộng thêm hệ số tương ứng. Các mức tích lũy lần lượt là:
+#step[5. Reconstruct the levels]
+All steps are zero before $-4$. Add each coefficient as its step turns on.
 #eq($ 0, quad 1, quad 2, quad -2, quad -1, quad 0, quad 3, quad 1, quad 0. $)
-Chẳng hạn, trên $-2 <= tt < -1$, chỉ ba hàm bậc đầu nhận giá trị $1$:
+On $-2 <= tt < -1$, the first three steps contribute.
 #eq($ ss(tt) = 1 + 1 - 4 = -2. $)
-Trên $0 <= tt < 1$, có thêm hai hàm bậc được bật:
+On $0 <= tt < 1$, two more steps contribute.
 #eq($ ss(tt) = 1 + 1 - 4 + 1 + 1 = 0. $)
-Từ $tt = 3$ trở đi, tất cả các hàm bậc đều bằng $1$:
+From $tt=3$ onward, all steps equal one.
 #eq($ ss(tt) = 1 + 1 - 4 + 1 + 1 + 3 - 2 - 1 = 0. $)
-Như vậy, biểu thức thu gọn tái tạo đủ các mức của Hình 2 và tương đương biểu thức ghép đoạn ở bước 3.
+The resulting levels agree with Fig. 2 and the pulse expansion in Step 3.

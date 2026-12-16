@@ -1,12 +1,11 @@
 #let meta = (
-  title: "Bài tập củng cố buổi 1 - Tín hiệu và hệ thống",
-  university: "TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN",
-  faculty: "KHOA ĐIỆN TỬ - VIỄN THÔNG",
-  course: "Tín hiệu và hệ thống",
+  title: "Session 1 - Signals and Systems",
+  university: "University of Science",
+  faculty: "Faculty of Electronics and Telecommunications",
+  course: "Signals and Systems",
   class: "25DTV_DKD2",
-  lecturer: "ThS. TRẦN XUÂN TÂN",
-  student: "Lương Hải Long",
-  id: "22207056",
+  lecturer: "Tran Xuan Tan, M.S.",
+  student: "Luong Hai Long",
 )
 #let ink = rgb("#111318")
 #let rule = 0.55pt + ink
@@ -21,15 +20,14 @@
 #let ab = letter[a]
 #let bb = letter[b]
 #let dd = text(font: "Times New Roman")[d]
-#let tb = text(font: "Times New Roman")[tb]
-#let hd = text(font: "Times New Roman")[hd]
+#let tb = text(font: "Times New Roman")[avg]
+#let hd = text(font: "Times New Roman")[rms]
 #let rms = text(font: "Times New Roman")[RMS]
-#let outside = text(font: "Times New Roman")[ngoài khoảng trên]
+#let outside = text(font: "Times New Roman")[otherwise]
 #let style(body) = {
   set document(title: meta.title, author: meta.student, keywords: (
-    "Tín hiệu và hệ thống",
-    "Bài tập củng cố buổi 1",
-    "22207056",
+    "Signals and Systems",
+    "Session 1",
   ))
   set page(paper: "a4", margin: (
     top: 2cm,
@@ -37,9 +35,9 @@
     left: 2.5cm,
     right: 2cm,
   ))
-  set text(font: "Times New Roman", size: 13pt, lang: "vi", fill: ink)
+  set text(font: "Times New Roman", size: 12pt, lang: "en", region: "US", fill: ink)
   set par(
-    justify: true,
+    justify: false,
     leading: 0.55em,
     spacing: 0.75em,
     first-line-indent: 0pt,
@@ -47,11 +45,11 @@
   set heading(numbering: none)
   show heading: it => block(above: 0.9em, below: 0.55em, sticky: true)[#text(
     weight: "bold",
-    size: 13pt,
+    size: 12pt,
   )[#it.body]]
-  set math.equation(numbering: "(1)", supplement: [Phương trình])
+  set math.equation(numbering: "(1)", supplement: [Equation])
   show math.equation: it => {
-    set text(font: "Cambria Math", size: 13pt)
+    set text(font: "Cambria Math", size: 12pt)
     show regex("[0-9]+|tb|hd|RMS|d"): set text(font: "Times New Roman")
     it
   }

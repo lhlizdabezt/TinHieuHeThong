@@ -1,4 +1,3 @@
-// Dữ kiện được đọc từ hai trang của Exercises/BTCC - buổi 1.pptx.
 #let facts = (
   q1: (high: 2, low: -1, duty: 1 / 2),
   q2: (

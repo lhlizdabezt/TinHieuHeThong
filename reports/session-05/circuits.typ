@@ -1,6 +1,5 @@
 #import "config.typ": *
 
-// Nét mạch là vector; mọi nhãn dùng chữ và toán gốc Typst.
 #let seg(x1, y1, x2, y2, weight: 0.8pt) = place(top + left, line(
   start: (x1 * 1cm, y1 * 1cm),
   end: (x2 * 1cm, y2 * 1cm),

@@ -1,12 +1,11 @@
 #let meta = (
-  title: "Bài tập củng cố buổi 2 — Tín hiệu và hệ thống",
-  university: "TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN",
-  faculty: "KHOA ĐIỆN TỬ – VIỄN THÔNG",
-  course: "Tín hiệu và hệ thống",
+  title: "Session 2 — Signals and Systems",
+  university: "University of Science",
+  faculty: "Faculty of Electronics and Telecommunications",
+  course: "Signals and Systems",
   class: "25DTV_DKD2",
-  lecturer: "ThS. TRẦN XUÂN TÂN",
-  student: "Lương Hải Long",
-  id: "22207056",
+  lecturer: "Tran Xuan Tan, M.S.",
+  student: "Luong Hai Long",
 )
 #let ink = rgb("#111318")
 #let blue = rgb("#0B4DBB")
@@ -27,13 +26,12 @@
 #let dd = text(font: "Times New Roman")[d]
 #let eps = text(font: "Times New Roman", style: "italic")[ε]
 #let tau = text(font: "Times New Roman", style: "italic")[τ]
-#let every = text(font: "Times New Roman")[với mọi]
-#let initial = text(font: "Times New Roman")[đ]
+#let every = text(font: "Times New Roman")[for all]
+#let initial = text(font: "Times New Roman")[i]
 #let style(body) = {
   set document(title: meta.title, author: meta.student, keywords: (
-    "Tín hiệu và hệ thống",
-    "Bài tập củng cố buổi 2",
-    "22207056",
+    "Signals and Systems",
+    "Session 2",
   ))
   set page(paper: "a4", margin: (
     top: 2cm,
@@ -43,26 +41,24 @@
   ))
   set text(
     font: "Times New Roman",
-    size: 13pt,
-    lang: "vi",
+    size: 12pt,
+    lang: "en", region: "US",
     fill: ink,
     top-edge: 0.8em,
     bottom-edge: -0.2em,
   )
-  set par(justify: true, leading: 0.50em, spacing: 0.70em, first-line-indent: (
+  set par(justify: false, leading: 0.50em, spacing: 0.70em, first-line-indent: (
     amount: 1.25cm,
     all: true,
   ))
   set heading(numbering: none)
   show heading: it => block(above: 0.7em, below: 0.55em, sticky: true)[
     #set par(first-line-indent: 0pt)
-    #text(weight: "bold", size: 13pt)[#it.body]
+    #text(weight: "bold", size: 12pt)[#it.body]
   ]
-  set math.equation(numbering: "(1)", supplement: [Phương trình])
-  // Times New Roman không có bảng OpenType MATH; Cambria Math chỉ cung cấp
-  // ký hiệu và bố trí toán. Chữ, số và biến được giữ bằng Times New Roman.
+  set math.equation(numbering: "(1)", supplement: [Equation])
   show math.equation: it => {
-    set text(font: "Cambria Math", size: 13pt)
+    set text(font: "Cambria Math", size: 12pt)
     show regex("[0-9]+|d|lim"): set text(font: "Times New Roman")
     it
   }

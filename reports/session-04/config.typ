@@ -25,8 +25,8 @@
 #let LL = math.op(text(font: "Times New Roman")[L])
 #let style(body) = {
   set document(
-    title: "Bài tập củng cố buổi 4 – Tín hiệu và hệ thống",
-    author: "Lương Hải Long",
+    title: "Session 4 – Signals and Systems",
+    author: "Luong Hai Long",
   )
   set page(
     paper: "a4",
@@ -35,31 +35,31 @@
   )
   set text(
     font: "Times New Roman",
-    size: 13pt,
-    lang: "vi",
+    size: 12pt,
+    lang: "en", region: "US",
     top-edge: 0.8em,
     bottom-edge: -0.2em,
   )
-  set par(justify: true, leading: 0.50em, spacing: 0.55em, first-line-indent: (
+  set par(justify: false, leading: 0.50em, spacing: 0.55em, first-line-indent: (
     amount: 1.25cm,
     all: true,
   ))
   set heading(numbering: none)
   show heading: h => block(above: 0.65em, below: 0.4em, sticky: true)[
     #set par(first-line-indent: 0pt)
-    #text(weight: "bold", size: 13pt)[#h.body]
+    #text(weight: "bold", size: 12pt)[#h.body]
   ]
   set math.equation(numbering: none)
   show math.equation.where(block: true): set block(above: 0.5em, below: 0.6em)
   show math.equation: it => {
-    set text(font: "Cambria Math", size: 13pt)
+    set text(font: "Cambria Math", size: 12pt)
     show regex("[0-9]+|lim"): set text(font: "Times New Roman")
     it
   }
   set figure(gap: 0.32em)
   set figure.caption(separator: [: ])
   show figure.caption: cap => {
-    set par(first-line-indent: 0pt, justify: true)
+    set par(first-line-indent: 0pt, justify: false)
     context text(font: "Times New Roman", size: 11pt)[
       #strong[#cap.supplement #cap.counter.display(
           cap.numbering,
@@ -69,7 +69,6 @@
   body
 }
 
-// Các hình dùng nét vẽ và chữ gốc Typst để giữ nhãn có thể chọn, sao chép.
 #let seg(x1, y1, x2, y2, weight: 0.8pt) = place(top + left, line(
   start: (x1 * 1cm, y1 * 1cm),
   end: (x2 * 1cm, y2 * 1cm),

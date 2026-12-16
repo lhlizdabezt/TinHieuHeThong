@@ -1,9 +1,8 @@
 #let meta = (
-  title: "Bài tập củng cố buổi 3 - Tín hiệu và hệ thống",
-  student: "Lương Hải Long",
-  id: "22207056",
+  title: "Session 3 - Signals and Systems",
+  student: "Luong Hai Long",
   class: "25DTV_DKD2",
-  lecturer: "ThS. TRẦN XUÂN TÂN",
+  lecturer: "Tran Xuan Tan, M.S.",
 )
 #let ink = black
 #let blue = rgb("#0B4DBB")
@@ -29,12 +28,11 @@
 #let dd = text(font: "Times New Roman")[d]
 #let cc = text(font: "Times New Roman")[C]
 #let LL = math.op(text(font: "Times New Roman")[L])
-#let otherwise = text(font: "Times New Roman")[ngoài khoảng trên]
+#let otherwise = text(font: "Times New Roman")[otherwise]
 #let style(body) = {
   set document(title: meta.title, author: meta.student, keywords: (
-    "Bài tập củng cố buổi 3",
-    "Biến đổi Laplace",
-    "22207056",
+    "Session 3",
+    "Laplace transforms",
   ))
   set page(paper: "a4", margin: (
     top: 2cm,
@@ -44,25 +42,24 @@
   ))
   set text(
     font: "Times New Roman",
-    size: 13pt,
-    lang: "vi",
+    size: 12pt,
+    lang: "en", region: "US",
     fill: ink,
     top-edge: 0.8em,
     bottom-edge: -0.2em,
   )
-  set par(justify: true, leading: 0.50em, spacing: 0.55em, first-line-indent: (
+  set par(justify: false, leading: 0.50em, spacing: 0.55em, first-line-indent: (
     amount: 1.25cm,
     all: true,
   ))
   set heading(numbering: none)
   show heading: h => block(above: 0.70em, below: 0.45em, sticky: true)[
     #set par(first-line-indent: 0pt)
-    #text(weight: "bold", size: 13pt)[#h.body]
+    #text(weight: "bold", size: 12pt)[#h.body]
   ]
-  // Chữ, số và biến dùng Times New Roman; Cambria Math cung cấp ký hiệu toán.
-  set math.equation(numbering: none, supplement: [Phương trình])
+  set math.equation(numbering: none, supplement: [Equation])
   show math.equation: it => {
-    set text(font: "Cambria Math", size: 13pt)
+    set text(font: "Cambria Math", size: 12pt)
     show regex("[0-9]+|lim"): set text(font: "Times New Roman")
     it
   }
